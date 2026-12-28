@@ -417,7 +417,7 @@ main { flex: 1; }
 .doc .lead:not(.callout *) { color: var(--muted); font-size: 1rem; }
 
 /* ============================================================
-   Footer ("Built in Belgium…", GPL-3.0) — reused from parent site.
+   Footer ("Built in Belgium…", AGPL-3.0) — reused from parent site.
    ============================================================ */
 footer {
   display: flex;

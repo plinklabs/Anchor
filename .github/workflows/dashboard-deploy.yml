@@ -70,13 +70,21 @@ jobs:
       # lib/main.dart / lib/auth/msal_config.dart when the variable is unset,
       # so contributors building locally are unaffected. These are public
       # SPA client config (not secrets), hence vars.* rather than secrets.*.
+      #
+      # SOURCE_CODE_URL is the dashboard's source code link (AGPL-3.0, section
+      # 13). It defaults to the main branch of the repository running this
+      # workflow, which is what the backend and the dashboard deploy from, so a
+      # fork offers its own source without setting anything.
       - name: Build web
+        env:
+          SOURCE_CODE_URL: ${{ vars.SOURCE_CODE_URL || format('{0}/{1}/tree/main', github.server_url, github.repository) }}
         run: |
           flutter build web --release \
             ${{ vars.API_BASE_URL && format('--dart-define=API_BASE_URL={0}', vars.API_BASE_URL) || '' }} \
             ${{ vars.ENTRA_TENANT_ID && format('--dart-define=ENTRA_TENANT_ID={0}', vars.ENTRA_TENANT_ID) || '' }} \
             ${{ vars.ENTRA_CLIENT_ID && format('--dart-define=ENTRA_CLIENT_ID={0}', vars.ENTRA_CLIENT_ID) || '' }} \
-            ${{ vars.API_SCOPE && format('--dart-define=API_SCOPE={0}', vars.API_SCOPE) || '' }}
+            ${{ vars.API_SCOPE && format('--dart-define=API_SCOPE={0}', vars.API_SCOPE) || '' }} \
+            "--dart-define=SOURCE_CODE_URL=${SOURCE_CODE_URL}"
 
       - name: Deploy to Azure Static Web Apps
         if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'

@@ -278,6 +278,12 @@ abstract class AppLocalizations {
   /// **'SIGN OUT'**
   String get shellSignOut;
 
+  /// Link to the source code of the running version, on the sign-in page and in the shared chrome. AGPL-3.0 is the license name; keep it as is.
+  ///
+  /// In en, this message translates to:
+  /// **'Source code · AGPL-3.0'**
+  String get sourceCodeLink;
+
   /// No description provided for @shellSectionPastSessions.
   ///
   /// In en, this message translates to:

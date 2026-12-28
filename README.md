@@ -133,3 +133,11 @@ This is a single-developer project, but the GitHub workflow is set up to support
 - **Labels** mirror the templates: `bug`, `feature`, `enhancement`, `chore`, `docs`, plus `blocked` for work waiting on something external.
 - **PR template** is at [.github/pull_request_template.md](.github/pull_request_template.md). Every PR links the issue it closes.
 - Branch naming: `<type>/issue-<N>-<slug>` (e.g. `feature/issue-42-add-login-screen`).
+
+## License
+
+Anchor is licensed under the [GNU Affero General Public License, version 3](LICENSE) (`AGPL-3.0-only`). This covers every component in this repository, except third-party material that carries its own license, such as the bundled fonts (SIL Open Font License 1.1, see the `OFL.txt` next to each font).
+
+If you run a **modified** version, section 13 of the license requires you to offer its source code to everyone who uses it over the network. The dashboard's *Source code* link is there for that: see [Source code link](docs/SETUP.md#source-code-link) for where it points in a fork. Running Anchor unmodified, with your own configuration, does not trigger that requirement.
+
+Releases up to and including agent 0.7.1 were published under GPL-3.0 and stay available under it.

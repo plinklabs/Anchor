@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:plink_design_system/plink_design_system.dart';
 
 import '../l10n/app_localizations.dart';
+import '../source_code/source_code_link.dart';
 import 'anchor_mark.dart';
 
 /// The dashboard surfaces that share the chrome. The first four are the
@@ -45,8 +46,8 @@ const double _gutter = PlinkSpacing.s6; // 32
 
 /// Shared chrome for every dashboard page (AD1, #166): the indigo identity
 /// rule, the app-bar (anchor lockup · horizontal nav · account + sign-out),
-/// a hairline, and a flush-left mono eyebrow with the section number — wrapped
-/// around the routed page [child].
+/// a hairline, and a flush-left mono eyebrow with the section number, with the
+/// source code link opposite it — wrapped around the routed page [child].
 ///
 /// Purely presentational: it takes plain data and callbacks so it can be
 /// widget-tested without a router or network. The router supplies [isAdmin]
@@ -124,9 +125,12 @@ class AppShell extends StatelessWidget {
                 _gutter,
                 PlinkSpacing.s4,
               ),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Eyebrow(eyebrow),
+              child: Row(
+                children: <Widget>[
+                  Expanded(child: Eyebrow(eyebrow)),
+                  const SizedBox(width: PlinkSpacing.s4),
+                  const SourceCodeLink(),
+                ],
               ),
             ),
             Expanded(child: child),
