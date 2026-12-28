@@ -404,11 +404,12 @@ entries are optional per fork — see [the client section](#client-tier).
 | `ENTRA_TENANT_ID` | `dashboard-deploy.yml` | Entra tenant ID for dashboard MSAL.js. | Falls back to the dev default in `lib/auth/msal_config.dart`. |
 | `ENTRA_CLIENT_ID` | `dashboard-deploy.yml` | Entra **dashboard SPA** app client ID. | Falls back to the dev default. |
 | `API_SCOPE` | `dashboard-deploy.yml` | API scope the dashboard requests (e.g. `api://<api-client-id>/.default`). | Falls back to the dev default. |
+| `SOURCE_CODE_URL` | `dashboard-deploy.yml` | Where the dashboard's *Source code* link goes ([why](SETUP.md#source-code-link)). | The `main` branch of the repository running the workflow. |
 
-The four dashboard `vars.*` are **public SPA configuration, not secrets** — they
+The dashboard `vars.*` are **public SPA configuration, not secrets** — they
 ship inside the built web bundle and are safe to expose — hence `vars.*` rather
-than `secrets.*`. Each independently falls back to the dev default baked into the
-source, so a contributor building locally is unaffected.
+than `secrets.*`. Each independently falls back to the default in the table, so a
+contributor building locally is unaffected.
 
 ### Client tier
 

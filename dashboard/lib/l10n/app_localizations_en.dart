@@ -101,6 +101,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shellSignOut => 'SIGN OUT';
 
   @override
+  String get sourceCodeLink => 'Source code · AGPL-3.0';
+
+  @override
   String get shellSectionPastSessions => 'Past sessions';
 
   @override

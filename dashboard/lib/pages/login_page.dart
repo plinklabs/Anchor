@@ -6,6 +6,7 @@ import 'package:plink_design_system/plink_design_system.dart';
 import '../api/auth_token_store.dart';
 import '../auth/msal_auth_service.dart';
 import '../l10n/app_localizations.dart';
+import '../source_code/source_code_link.dart';
 import '../widgets/anchor_mark.dart';
 
 /// The dashboard sign-in page (AD2, #167) — paper treatment + brand voice.
@@ -157,6 +158,17 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                   ),
                 ),
+              ),
+            ),
+            // Before sign-in too: anyone who reaches the app can get its source.
+            const Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: PlinkSpacing.s6,
+                vertical: PlinkSpacing.s4,
+              ),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: SourceCodeLink(),
               ),
             ),
           ],

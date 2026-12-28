@@ -61,7 +61,7 @@ FOOT = """
     <nav>
       <a href="https://github.com/plinklabs">GitHub</a>
       <span>&middot;</span>
-      <span>GPL-3.0</span>
+      <span>AGPL-3.0</span>
     </nav>
   </footer>
 

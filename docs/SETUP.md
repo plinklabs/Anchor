@@ -676,6 +676,30 @@ gh variable set AGENT_CLIENT_ID   --repo OWNER/REPO --body "$AGENT_CLIENT_ID"
 > Each dashboard variable falls back to that source default when unset, so a
 > contributor building locally is unaffected.
 
+### Source code link
+
+Anchor is licensed under [AGPL-3.0](../LICENSE). If you run a **modified**
+version, section 13 requires you to offer the source of that version to everyone
+who uses it over the network. The dashboard has a *Source code* link for this, on
+the sign-in page and at the top of every page.
+
+You normally set nothing: `dashboard-deploy.yml` points the link at the `main`
+branch of the repository it runs in, so a public fork links to its own code. Set
+`SOURCE_CODE_URL` when that page is not one your users can open, for example
+because your fork is private and you publish the source elsewhere:
+
+```bash
+gh variable set SOURCE_CODE_URL --repo OWNER/REPO --body "https://git.yourschool.example/anchor"
+```
+
+The variable takes effect at the next dashboard deploy
+(`gh workflow run dashboard-deploy.yml --ref main` starts one).
+
+The link reaches people who open the dashboard. Students use the backend through
+the agent, which has no such link, so if you modify the backend, tell them where
+the source is too. Your own configuration (Actions variables, secrets, App
+Service settings) is not part of the source you have to offer.
+
 ---
 
 ## Step 9 — Confirm branch protection, then deploy

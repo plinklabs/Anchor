@@ -36,6 +36,10 @@
   "@shellSignOut": {
     "description": "App-bar sign-out label. Stored pre-uppercased to match the source treatment."
   },
+  "sourceCodeLink": "Source code · AGPL-3.0",
+  "@sourceCodeLink": {
+    "description": "Link to the source code of the running version, on the sign-in page and in the shared chrome. AGPL-3.0 is the license name; keep it as is."
+  },
   "shellSectionPastSessions": "Past sessions",
   "shellSectionLiveSession": "Live session",
   "shellSectionPastSession": "Past session",

@@ -101,6 +101,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get shellSignOut => 'AFMELDEN';
 
   @override
+  String get sourceCodeLink => 'Broncode · AGPL-3.0';
+
+  @override
   String get shellSectionPastSessions => 'Afgelopen sessies';
 
   @override
